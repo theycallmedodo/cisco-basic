@@ -1,0 +1,5 @@
+2025-10-05 11:23:56,951 INFO Target device: R1_Junos -> 192.0.2.20
+2025-10-05 11:25:31,777 INFO Target device: R1_Junos -> 192.0.2.20
+2025-10-05 11:27:18,068 INFO Target device: Switch1 -> 192.168.1.40
+2025-10-05 11:27:53,671 INFO Target device: Switch1 -> 192.168.1.40
+2025-10-05 11:28:06,964 INFO Target device: Switch1 -> 192.168.1.40

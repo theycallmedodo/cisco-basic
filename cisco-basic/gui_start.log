@@ -1,0 +1,251 @@
+2025-11-22 16:55:42 === gui.py starting ===
+2025-11-22 16:55:42 Python: 3.13.7 exec: C:\Users\admin\Desktop\cisco-basic\.venv\Scripts\python.exe
+2025-11-22 16:55:42 CWD: C:\Users\admin\Desktop\cisco-basic
+2025-11-22 17:00:05 === gui.py starting ===
+2025-11-22 17:00:05 Python: 3.13.7 exec: C:\Users\admin\Desktop\cisco-basic\.venv\Scripts\python.exe
+2025-11-22 17:00:05 CWD: C:\Users\admin\Desktop\cisco-basic
+2025-11-22 17:09:29 === gui.py starting ===
+2025-11-22 17:09:29 Python: 3.13.7 exec: C:\Python313\python.exe
+2025-11-22 17:09:29 CWD: C:\Users\admin\Desktop\cisco-basic
+2025-11-22 17:09:29 ModernApp.__init__ start
+2025-11-22 17:09:29 ModernApp.__init__ complete
+2025-11-22 17:16:39 === gui.py starting ===
+2025-11-22 17:16:39 Python: 3.13.7 exec: C:\Python313\python.exe
+2025-11-22 17:16:39 CWD: C:\Users\admin\Desktop\cisco-basic
+2025-11-22 17:16:39 main() creating ModernApp
+2025-11-22 17:16:39 ModernApp.__init__ start
+2025-11-22 17:16:39 ModernApp.__init__ complete
+2025-11-22 17:16:39 Starting mainloop
+2025-11-22 17:16:58 Run button pressed
+2025-11-22 17:25:02 === gui.py starting ===
+2025-11-22 17:25:02 Python: 3.13.7 exec: C:\Python313\python.exe
+2025-11-22 17:25:02 CWD: C:\Users\admin\Desktop\cisco-basic
+2025-11-22 17:25:02 main() creating ModernApp
+2025-11-22 17:25:02 ModernApp.__init__ start
+2025-11-22 17:25:02 ModernApp.__init__ complete
+2025-11-22 17:25:02 Starting mainloop
+2025-11-22 17:26:41 UNCAUGHT EXCEPTION:
+Traceback (most recent call last):
+  File "C:\Users\admin\Desktop\cisco-basic\gui.py", line 482, in <module>
+    app.mainloop()
+    ^^^^^^
+  File "C:\Users\admin\Desktop\cisco-basic\gui.py", line 477, in main
+  File "C:\Users\admin\AppData\Roaming\Python\Python313\site-packages\customtkinter\windows\ctk_tk.py", line 165, in mainloop
+    super().mainloop(*args, **kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Python313\Lib\tkinter\__init__.py", line 1599, in mainloop
+    self.tk.mainloop(n)
+    ~~~~~~~~~~~~~~~~^^^
+  File "C:\Python313\Lib\tkinter\__init__.py", line 2069, in __call__
+    def __call__(self, *args):
+    
+KeyboardInterrupt
+
+2025-11-22 17:29:55 === gui.py starting ===
+2025-11-22 17:29:55 Python: 3.13.7 exec: C:\Users\admin\Desktop\cisco-basic\.venv\Scripts\python.exe
+2025-11-22 17:29:55 CWD: C:\Users\admin\Desktop\cisco-basic
+2025-11-22 17:29:55 main() creating ModernApp
+2025-11-22 17:29:55 ModernApp.__init__ start
+2025-11-22 17:29:55 ModernApp.__init__ complete
+2025-11-22 17:29:55 Starting mainloop
+2025-11-22 17:30:06 mainloop exited
+2025-11-22 17:38:08 === gui.py starting ===
+2025-11-22 17:38:08 Python: 3.13.7 exec: C:\Users\admin\Desktop\cisco-basic\.venv\Scripts\python.exe
+2025-11-22 17:38:08 CWD: C:\Users\admin\Desktop\cisco-basic
+2025-11-22 17:38:08 main() creating ModernApp
+2025-11-22 17:38:08 ModernApp.__init__ start
+2025-11-22 17:38:08 ModernApp.__init__ complete
+2025-11-22 17:38:08 Starting mainloop
+2025-11-22 17:38:20 Run button pressed
+2025-11-22 17:38:25 Run button pressed
+2025-11-22 17:38:25 Traceback (most recent call last):
+  File "C:\Users\admin\Desktop\cisco-basic\gui.py", line 440, in on_run_clicked
+    for line in session.run_commands(commands):
+                ^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CiscoSession' object has no attribute 'run_commands'
+
+2025-11-22 17:41:37 Run button pressed
+2025-11-22 17:41:37 Traceback (most recent call last):
+  File "C:\Users\admin\Desktop\cisco-basic\gui.py", line 440, in on_run_clicked
+    for line in session.run_commands(commands):
+                ^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CiscoSession' object has no attribute 'run_commands'
+
+2025-11-22 17:41:39 Run button pressed
+2025-11-22 17:41:40 Run button pressed
+2025-11-22 17:41:40 Traceback (most recent call last):
+  File "C:\Users\admin\Desktop\cisco-basic\gui.py", line 440, in on_run_clicked
+    for line in session.run_commands(commands):
+                ^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CiscoSession' object has no attribute 'run_commands'
+
+2025-11-22 17:53:36 Run button pressed
+2025-11-22 17:54:42 Run button pressed
+2025-11-22 17:54:42 Traceback (most recent call last):
+  File "C:\Users\admin\Desktop\cisco-basic\gui.py", line 440, in on_run_clicked
+    response = session.send_config(list(commands))
+            ^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CiscoSession' object has no attribute 'run_commands'
+
+2025-11-22 18:26:25 mainloop exited
+2025-11-22 18:26:31 === gui.py starting ===
+2025-11-22 18:26:31 Python: 3.13.7 exec: C:\Users\admin\Desktop\cisco-basic\.venv\Scripts\python.exe
+2025-11-22 18:26:31 CWD: C:\Users\admin\Desktop\cisco-basic
+2025-11-22 18:26:31 main() creating ModernApp
+2025-11-22 18:26:31 ModernApp.__init__ start
+2025-11-22 18:26:31 ModernApp.__init__ complete
+2025-11-22 18:26:31 Starting mainloop
+2025-11-22 18:28:17 Run button pressed
+2025-11-22 18:28:23 Run button pressed
+2025-11-22 18:28:24 Run button pressed
+2025-11-22 18:33:40 === gui.py starting ===
+2025-11-22 18:33:40 Python: 3.13.7 exec: C:\Python313\python.exe
+2025-11-22 18:33:40 CWD: C:\Users\admin\Desktop\cisco-basic
+2025-11-22 18:33:40 main() creating ModernApp
+2025-11-22 18:33:40 ModernApp.__init__ start
+2025-11-22 18:33:40 ModernApp.__init__ complete
+2025-11-22 18:33:40 Starting mainloop
+2025-11-22 18:34:08 Run button pressed
+2025-11-22 18:34:43 Run button pressed
+2025-11-22 18:35:16 Run button pressed
+2025-11-22 18:35:44 Run button pressed
+2025-11-22 18:36:15 mainloop exited
+2025-11-22 18:58:31 === gui.py starting ===
+2025-11-22 18:58:31 Python: 3.13.7 exec: C:\Python313\python.exe
+2025-11-22 18:58:31 CWD: C:\Users\admin\Desktop\cisco-basic
+2025-11-22 18:58:31 main() creating ModernApp
+2025-11-22 18:58:31 ModernApp.__init__ start
+2025-11-22 18:58:32 ModernApp.__init__ complete
+2025-11-22 18:58:32 Starting mainloop
+2025-11-22 18:58:48 Run button pressed
+2025-11-22 18:58:59 Traceback (most recent call last):
+  File "C:\Users\admin\Desktop\cisco-basic\gui.py", line 439, in on_run_clicked
+    with CiscoSession(device_obj) as session:
+         ~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\admin\Desktop\cisco-basic\lib\connect.py", line 68, in __enter__
+    self.conn = ConnectHandler(**self.device)
+                ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\admin\AppData\Roaming\Python\Python313\site-packages\netmiko\ssh_dispatcher.py", line 460, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+  File "C:\Users\admin\AppData\Roaming\Python\Python313\site-packages\netmiko\base_connection.py", line 495, in __init__
+    self._open()
+    ~~~~~~~~~~^^
+  File "C:\Users\admin\AppData\Roaming\Python\Python313\site-packages\netmiko\base_connection.py", line 500, in _open
+    self.establish_connection()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\admin\AppData\Roaming\Python\Python313\site-packages\netmiko\base_connection.py", line 1129, in establish_connection
+    self.remote_conn = telnetlib.Telnet(  # type: ignore
+                       ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+        self.host, port=self.port, timeout=self.conn_timeout
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\admin\AppData\Roaming\Python\Python313\site-packages\netmiko\_telnetlib\telnetlib.py", line 222, in __init__
+    self.open(host, port, timeout)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\admin\AppData\Roaming\Python\Python313\site-packages\netmiko\_telnetlib\telnetlib.py", line 239, in open
+    self.sock = socket.create_connection((host, port), timeout)
+                ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python313\Lib\socket.py", line 864, in create_connection
+    raise exceptions[0]
+  File "C:\Python313\Lib\socket.py", line 849, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+TimeoutError: timed out
+
+2025-12-13 12:27:19 === gui.py starting ===
+2025-12-13 12:27:19 Python: 3.13.7 exec: C:\Users\admin\Desktop\cisco-basic\.venv\Scripts\python.exe
+2025-12-13 12:27:19 CWD: C:\Users\admin\Desktop\cisco-basic
+2025-12-13 12:27:19 main() creating ModernApp
+2025-12-13 12:27:19 ModernApp.__init__ start
+2025-12-13 12:27:19 ModernApp.__init__ complete
+2025-12-13 12:27:19 Starting mainloop
+2025-12-13 12:31:56 Run button pressed
+2025-12-13 12:32:06 Traceback (most recent call last):
+  File "C:\Users\admin\Desktop\cisco-basic\gui.py", line 439, in on_run_clicked
+    with CiscoSession(device_obj) as session:
+         ~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\admin\Desktop\cisco-basic\lib\connect.py", line 68, in __enter__
+    self.conn = ConnectHandler(**self.device)
+                ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\admin\Desktop\cisco-basic\.venv\Lib\site-packages\netmiko\ssh_dispatcher.py", line 460, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+  File "C:\Users\admin\Desktop\cisco-basic\.venv\Lib\site-packages\netmiko\base_connection.py", line 495, in __init__
+    self._open()
+    ~~~~~~~~~~^^
+  File "C:\Users\admin\Desktop\cisco-basic\.venv\Lib\site-packages\netmiko\base_connection.py", line 500, in _open
+    self.establish_connection()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\admin\Desktop\cisco-basic\.venv\Lib\site-packages\netmiko\base_connection.py", line 1129, in establish_connection
+    self.remote_conn = telnetlib.Telnet(  # type: ignore
+                       ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+        self.host, port=self.port, timeout=self.conn_timeout
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\admin\Desktop\cisco-basic\.venv\Lib\site-packages\netmiko\_telnetlib\telnetlib.py", line 222, in __init__
+    self.open(host, port, timeout)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\admin\Desktop\cisco-basic\.venv\Lib\site-packages\netmiko\_telnetlib\telnetlib.py", line 239, in open
+    self.sock = socket.create_connection((host, port), timeout)
+                ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python313\Lib\socket.py", line 864, in create_connection
+    raise exceptions[0]
+  File "C:\Python313\Lib\socket.py", line 849, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+TimeoutError: timed out
+
+2025-12-13 12:32:47 mainloop exited
+2025-12-13 12:33:04 === gui.py starting ===
+2025-12-13 12:33:04 Python: 3.13.7 exec: C:\Users\admin\Desktop\cisco-basic\.venv\Scripts\python.exe
+2025-12-13 12:33:04 CWD: C:\Users\admin\Desktop\cisco-basic
+2025-12-13 12:33:04 main() creating ModernApp
+2025-12-13 12:33:04 ModernApp.__init__ start
+2025-12-13 12:33:04 ModernApp.__init__ complete
+2025-12-13 12:33:04 Starting mainloop
+2025-12-13 12:33:34 Run button pressed
+2025-12-13 12:34:24 Run button pressed
+2025-12-13 12:35:06 Run button pressed
+2025-12-13 12:56:09 Run button pressed
+2025-12-13 12:56:18 Run button pressed
+2025-12-13 12:57:33 Run button pressed
+2025-12-13 12:57:43 Run button pressed
+2025-12-13 12:58:36 Run button pressed
+2025-12-13 12:59:32 Run button pressed
+2025-12-13 13:02:00 Run button pressed
+2025-12-13 13:02:57 Run button pressed
+2025-12-13 13:03:32 Run button pressed
+2025-12-13 13:03:34 Run button pressed
+2025-12-13 13:04:09 Run button pressed
+2025-12-13 13:08:12 Run button pressed
+2025-12-13 13:08:43 Run button pressed
+2025-12-13 13:09:14 Run button pressed
+2025-12-13 13:09:40 Run button pressed
+2025-12-13 13:20:12 Run button pressed
+2025-12-13 13:20:38 Run button pressed
+2025-12-13 13:21:04 Run button pressed
+2025-12-13 13:21:35 Run button pressed
+2025-12-13 13:21:57 Run button pressed
+2025-12-13 13:22:16 Run button pressed
+2025-12-13 13:22:21 Run button pressed
+2025-12-13 13:22:26 Run button pressed
+2025-12-13 13:22:42 Run button pressed
+2025-12-13 13:23:07 Run button pressed
+2025-12-13 13:23:09 Run button pressed
+2025-12-13 13:31:07 Run button pressed
+2025-12-13 13:31:34 Run button pressed
+2025-12-13 13:32:04 Run button pressed
+2025-12-13 13:32:29 Run button pressed
+2025-12-13 13:32:55 Run button pressed
+2025-12-13 13:33:22 Run button pressed
+2025-12-13 13:33:44 Run button pressed
+2025-12-13 13:34:12 Run button pressed
+2025-12-13 13:34:30 Run button pressed
+2025-12-13 13:39:24 Run button pressed
+2025-12-13 13:39:47 Run button pressed
+2025-12-13 13:40:09 Run button pressed
+2025-12-13 13:40:20 Run button pressed
+2025-12-13 13:40:45 Run button pressed
+2025-12-13 13:41:17 Run button pressed
+2025-12-13 15:59:07 mainloop exited

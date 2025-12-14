@@ -1,0 +1,71 @@
+def interpolate(y_values, dt, t):
+    """
+    Liniowa interpolacja (linear interpolation) pomiędzy kolejnymi pomiarami.
+    y_values – lista wartości y_i (pomiary w minutach 0, dt, 2*dt, ...)
+    dt       – odstęp czasu między pomiarami (w minutach)
+    t        – czas, dla którego szukamy wartości y(t)
+    """
+    N = len(y_values) - 1          # ostatni indeks
+
+    # sprawdzenie zakresu
+    if t < 0 or t > N * dt:
+        raise ValueError("Czas poza zakresem pomiarów")
+
+    # jeśli t jest dokładnie na końcu, to zwracamy ostatni pomiar
+    if t == N * dt:
+        return y_values[N]
+
+    # znajdź i takie, że t_i <= t <= t_{i+1}, gdzie t_i = i * dt
+    i = int(t // dt)
+    t_i = i * dt
+
+    y_i = y_values[i]
+    y_ip1 = y_values[i + 1]
+
+    # nachylenie prostej (slope) między punktami (t_i, y_i) i (t_{i+1}, y_{i+1})
+    slope = (y_ip1 - y_i) / dt
+
+    # wzór na prostą: y(t) = y_i + slope * (t - t_i)
+    y_t = y_i + slope * (t - t_i)
+    return y_t
+
+
+def find_y(y_values, dt):
+    """
+    Pyta użytkownika o czas i wypisuje zinterpolowaną wartość y.
+    Kończy działanie po podaniu czasu ujemnego.
+    """
+    N = len(y_values) - 1
+    max_time = N * dt
+
+    while True:
+        try:
+            t = float(input(f"Podaj czas z zakresu [0, {max_time}] (ujemny kończy program): "))
+        except ValueError:
+            print("Błędny format – wpisz liczbę.")
+            continue
+
+        if t < 0:
+            print("Koniec.")
+            break
+
+        if t > max_time:
+            print("Czas poza zakresem pomiarów.")
+            continue
+
+        y_t = interpolate(y_values, dt, t)
+        print(f"t = {t:.2f} min -> y = {y_t:.4f}")
+
+
+if __name__ == "__main__":
+    # dane z zadania c)
+    y_values = [4.4, 2.0, 11.0, 21.5, 7.5]  # pomiary dla czasów 0,1,2,3,4 min
+    dt = 1.0                               # odstęp 1 minuta
+
+    # przykładowe obliczenia dla t = 2.5 i t = 3.1 min
+    for t_test in (2.5, 3.1):
+        y_test = interpolate(y_values, dt, t_test)
+        print(f"Przykład: t = {t_test} min -> y = {y_test:.4f}")
+
+    # uruchom wersję interaktywną
+    find_y(y_values, dt)

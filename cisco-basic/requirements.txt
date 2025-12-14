@@ -1,0 +1,7 @@
+netmiko>=4.3.0
+pyyaml>=6.0.1
+
+# UI: modern dark theme for Tkinter
+ttkbootstrap>=1.6.3
+# Use a compatible range to allow minor updates but avoid unavailable 6.x releases.
+customtkinter==5.2.2

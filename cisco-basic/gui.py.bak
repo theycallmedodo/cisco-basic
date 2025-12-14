@@ -1,0 +1,292 @@
+﻿#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Minimal, clean modern GUI for cisco-basic using customtkinter.
+
+This file preserves calls to lib.connect and lib.helpers but keeps the UI
+implementation compact to avoid duplication issues. Defaults to dry-run.
+"""
+
+import os
+import threading
+import traceback
+import tkinter as tk
+from tkinter import messagebox
+
+try:
+    import customtkinter as ctk
+except Exception:
+    ctk = None
+
+import yaml
+
+# Import project helpers (expected to exist in lib/)
+from lib.connect import get_device, CiscoSession
+from lib.helpers import (
+    build_vlan_access_vendor,
+    build_assign_ip_vendor,
+    build_dhcp_commands,
+    build_acl_commands,
+    build_ssh_baseline_commands,
+    build_preconfig_commands,
+    build_trunk_commands,
+    build_port_security_commands,
+    build_static_route_vendor,
+    build_ospf_vendor,
+    build_rip_routing_commands,
+    build_eigrp_commands,
+    POST_CHECK_COMMANDS,
+    ensure_dirs,
+    init_logger,
+    log_info,
+)
+
+INVENTORY_PATH = os.path.join("inventory", "devices.yaml")
+
+
+def load_devices(path=INVENTORY_PATH):
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            data = yaml.safe_load(f) or {}
+        return list((data.get("devices") or {}).keys())
+    except Exception:
+        return []
+
+
+def run_in_thread(fn):
+    def wrapper(*args, **kwargs):
+        t = threading.Thread(target=fn, args=args, kwargs=kwargs, daemon=True)
+        t.start()
+
+    return wrapper
+
+
+if ctk is None:
+    raise RuntimeError("customtkinter is required. Install via requirements.txt")
+
+
+class ModernApp(ctk.CTk):
+    def __init__(self):
+        super().__init__()
+        ctk.set_appearance_mode("dark")
+        ctk.set_default_color_theme("dark-blue")
+        self.title("cisco-basic  Modern UI (clean)")
+        self.geometry("1000x640")
+
+        # Sidebar
+        sidebar = ctk.CTkFrame(self, width=260, corner_radius=0)
+        sidebar.pack(side="left", fill="y")
+
+        ctk.CTkLabel(sidebar, text="cisco-basic", font=ctk.CTkFont(size=20, weight="bold")).pack(pady=(18, 12))
+
+        ctk.CTkLabel(sidebar, text="Device").pack(padx=12, anchor="w")
+        self.device_var = tk.StringVar()
+        self.device_menu = ctk.CTkOptionMenu(sidebar, variable=self.device_var, values=[], width=220)
+        self.device_menu.pack(padx=12, pady=(0, 8))
+
+        ctk.CTkLabel(sidebar, text="Action").pack(padx=12, anchor="w")
+        self.action_var = tk.StringVar(value="vlan")
+        actions = ["vlan", "assign-ip", "dhcp", "acl", "ssh-baseline", "preconfig", "trunk", "port-security", "static-route", "ospf", "rip", "eigrp"]
+        self.action_menu = ctk.CTkOptionMenu(sidebar, variable=self.action_var, values=actions, width=220, command=lambda v: self.render_form())
+        self.action_menu.pack(padx=12, pady=(0, 8))
+
+        self.dry_var = tk.BooleanVar(value=True)
+        ctk.CTkCheckBox(sidebar, text="Dry-run (no device changes)", variable=self.dry_var).pack(padx=12, pady=(6, 6))
+
+        self.run_btn = ctk.CTkButton(sidebar, text="Run", fg_color="#7c3aed", command=self.on_run_clicked)
+        self.run_btn.pack(padx=12, pady=(12, 6), fill="x")
+
+        ctk.CTkButton(sidebar, text="Reload devices", command=self.reload_devices).pack(padx=12, pady=(6, 6), fill="x")
+        ctk.CTkButton(sidebar, text="Clear output", command=lambda: self.set_output("")).pack(padx=12, pady=(6, 12), fill="x")
+
+        # Main content
+        content = ctk.CTkFrame(self)
+        content.pack(side="right", fill="both", expand=True, padx=12, pady=12)
+
+        self.form_frame = ctk.CTkFrame(content)
+        self.form_frame.pack(fill="x", pady=(0, 12))
+        self.form_widgets = {}
+
+        self.output = ctk.CTkTextbox(content, wrap="word", height=20)
+        self.output.pack(fill="both", expand=True)
+
+        self.current_vendor = "cisco"
+
+        self.reload_devices()
+        self.render_form()
+
+    def reload_devices(self):
+        devs = load_devices()
+        if devs:
+            self.device_menu.configure(values=devs)
+            if not self.device_var.get():
+                self.device_var.set(devs[0])
+
+    def set_output(self, text, append=False):
+        if not append:
+            self.output.delete("0.0", tk.END)
+        self.output.insert(tk.END, text + ("" if text.endswith("\n") else "\n"))
+        self.output.see(tk.END)
+
+    def clear_form(self):
+        for w in self.form_frame.winfo_children():
+            w.destroy()
+        self.form_widgets.clear()
+
+    def add_entry(self, label, key, default=""):
+        row = ctk.CTkFrame(self.form_frame)
+        row.pack(fill="x", pady=6)
+        ctk.CTkLabel(row, text=label, width=180, anchor="w").pack(side="left")
+        var = tk.StringVar(value=default)
+        ent = ctk.CTkEntry(row, textvariable=var)
+        ent.pack(side="left", fill="x", expand=True, padx=(12, 0))
+        self.form_widgets[key] = var
+
+    def add_textarea(self, label, key, default=""):
+        row = ctk.CTkFrame(self.form_frame)
+        row.pack(fill="x", pady=6)
+        ctk.CTkLabel(row, text=label, width=180, anchor="nw").pack(side="left")
+        txt = ctk.CTkTextbox(row, width=600, height=80)
+        txt.pack(side="left", fill="x", expand=True, padx=(12, 0))
+        txt.delete("0.0", tk.END)
+        txt.insert(tk.END, default)
+        self.form_widgets[key] = txt
+
+    def add_option(self, label, key, values, default=None):
+        row = ctk.CTkFrame(self.form_frame)
+        row.pack(fill="x", pady=6)
+        ctk.CTkLabel(row, text=label, width=180, anchor="w").pack(side="left")
+        var = tk.StringVar(value=default or (values[0] if values else ""))
+        om = ctk.CTkOptionMenu(row, variable=var, values=values)
+        om.pack(side="left", padx=(12, 0))
+        self.form_widgets[key] = var
+
+    def render_form(self):
+        self.clear_form()
+        action = self.action_var.get()
+        if action == "vlan":
+            self.add_entry("VLAN ID", "vlan", "")
+            self.add_entry("VLAN name", "name", "USERS")
+        elif action == "assign-ip":
+            self.add_entry("Interface", "interface", "Vlan20")
+            self.add_entry("IP address", "ip", "192.168.20.1")
+            self.add_entry("Mask", "mask", "255.255.255.0")
+        elif action == "dhcp":
+            self.add_entry("Pool name", "name", "USERS")
+            self.add_entry("Network (CIDR)", "network", "192.168.20.0/24")
+        elif action == "acl":
+            self.add_entry("ACL name", "name", "USERS-ACL")
+            self.add_textarea("Rule(s)", "rules", "permit 192.168.20.0 0.0.0.255")
+        elif action == "ssh-baseline":
+            self.add_textarea("Extra commands", "extra", "")
+        elif action == "preconfig":
+            self.add_textarea("Preconfig commands", "commands", "")
+        elif action == "trunk":
+            self.add_entry("Interface", "interface", "GigabitEthernet1/0/1")
+            self.add_entry("Allowed VLANs", "vlans", "10,20,30")
+        elif action == "port-security":
+            self.add_entry("Interface", "interface", "GigabitEthernet1/0/2")
+            self.add_option("Max MACs", "max_macs", ["1", "2", "3"], default="1")
+        elif action == "static-route":
+            self.add_entry("Network (dest)", "dest", "0.0.0.0/0")
+            self.add_entry("Next-hop", "next_hop", "192.168.1.1")
+        elif action == "ospf":
+            self.add_entry("Process ID", "pid", "1")
+            self.add_entry("Network (CIDR)", "network", "10.0.0.0/8")
+        elif action == "rip":
+            self.add_entry("Version", "version", "2")
+        elif action == "eigrp":
+            self.add_entry("AS number", "asn", "100")
+
+    def build_commands_for_action(self):
+        a = self.action_var.get()
+        try:
+            if a == "vlan":
+                vid = self.form_widgets["vlan"].get()
+                name = self.form_widgets["name"].get()
+                return build_vlan_access_vendor(self.current_vendor, vid, name)
+            if a == "assign-ip":
+                iface = self.form_widgets["interface"].get()
+                ip = self.form_widgets["ip"].get()
+                mask = self.form_widgets["mask"].get()
+                return build_assign_ip_vendor(self.current_vendor, iface, ip, mask)
+            if a == "dhcp":
+                name = self.form_widgets["name"].get()
+                network = self.form_widgets["network"].get()
+                return build_dhcp_commands(self.current_vendor, name, network)
+            if a == "acl":
+                name = self.form_widgets["name"].get()
+                rules = self.form_widgets["rules"].get("0.0", tk.END).strip()
+                return build_acl_commands(self.current_vendor, name, rules.splitlines())
+            if a == "ssh-baseline":
+                extra = self.form_widgets["extra"].get("0.0", tk.END).strip()
+                return build_ssh_baseline_commands(self.current_vendor, extra_commands=extra.splitlines() if extra else [])
+            if a == "preconfig":
+                cmds = self.form_widgets["commands"].get("0.0", tk.END).strip()
+                return build_preconfig_commands(self.current_vendor, cmds.splitlines())
+            if a == "trunk":
+                iface = self.form_widgets["interface"].get()
+                vlans = self.form_widgets["vlans"].get()
+                return build_trunk_commands(self.current_vendor, iface, vlans)
+            if a == "port-security":
+                iface = self.form_widgets["interface"].get()
+                max_macs = int(self.form_widgets["max_macs"].get())
+                return build_port_security_commands(self.current_vendor, iface, max_macs)
+            if a == "static-route":
+                dest = self.form_widgets["dest"].get()
+                nh = self.form_widgets["next_hop"].get()
+                return build_static_route_vendor(self.current_vendor, dest, nh)
+            if a == "ospf":
+                pid = self.form_widgets["pid"].get()
+                network = self.form_widgets["network"].get()
+                return build_ospf_vendor(self.current_vendor, pid, network)
+            if a == "rip":
+                version = self.form_widgets["version"].get()
+                return build_rip_routing_commands(self.current_vendor, version)
+            if a == "eigrp":
+                asn = self.form_widgets["asn"].get()
+                return build_eigrp_commands(self.current_vendor, asn)
+        except Exception as e:
+            return [f"Error building commands: {e}"]
+
+    @run_in_thread
+    def on_run_clicked(self):
+        self.run_btn.configure(state="disabled")
+        try:
+            cmds = self.build_commands_for_action()
+            if not isinstance(cmds, (list, tuple)):
+                cmds = [cmds]
+            if self.dry_var.get():
+                self.set_output("DRY-RUN: the following commands would be executed:")
+                for c in cmds:
+                    self.set_output(c, append=True)
+                return
+
+            dev = self.device_var.get()
+            if not dev:
+                messagebox.showwarning("No device", "Select a device first")
+                return
+
+            # Create session and execute (blocks in thread)
+            device_obj = get_device(dev)
+            session = CiscoSession(device_obj)
+            self.set_output(f"Connecting to {dev}...")
+            out = session.run_commands(cmds)
+            for line in out:
+                self.set_output(line, append=True)
+            # Optionally run post-checks
+            for pc in POST_CHECK_COMMANDS:
+                self.set_output(f"Post-check: {pc}")
+        except Exception:
+            tb = traceback.format_exc()
+            self.set_output(tb)
+        finally:
+            self.run_btn.configure(state="normal")
+
+
+def main():
+    app = ModernApp()
+    app.mainloop()
+
+
+if __name__ == "__main__":
+    main()

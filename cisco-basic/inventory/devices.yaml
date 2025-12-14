@@ -1,0 +1,29 @@
+# inventory/devices.yaml
+# Uzupełnij danymi urządzeń (bez haseł w repo publicznym!)
+# WARNING: This file may contain credentials in plain text (jawne hasła) – store securely.
+
+devices:
+  Switch1:
+    host: 192.168.100.68
+    username: admin
+    password: syberia666
+    device_type: cisco_ios_telnet
+    port: 23
+  
+  R1_Junos:
+    vendor: juniper
+    device_type: juniper
+    host: 192.0.2.20
+    username: netops
+    password: admin12345.
+    port: 22
+
+  R1_Huawei:
+    vendor: huawei
+    device_type: huawei
+    host: 192.0.2.30
+    username: admin
+    password: admin12345.
+    port: 22
+
+ 

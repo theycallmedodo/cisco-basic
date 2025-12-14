@@ -1,0 +1,6 @@
+netmiko>=4.3.0
+pyyaml>=6.0.1
+
+# UI: modern dark theme for Tkinter
+ttkbootstrap>=1.6.3
+customtkinter>=6.5.3
